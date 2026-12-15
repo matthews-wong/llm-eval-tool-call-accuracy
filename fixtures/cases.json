@@ -1,0 +1,14 @@
+[
+  {"id": "weather-single", "expected": [{"name": "get_weather", "arguments": {"city": "Oslo"}}]},
+  {"id": "search-extra-args-ok", "expected": [{"name": "search_docs", "mode": "subset", "arguments": {"query": "refund policy"}}]},
+  {"id": "book-then-email", "ordered": true, "expected": [
+    {"name": "book_flight", "arguments": {"from": "OSL", "to": "LHR", "date": "2026-03-04"}},
+    {"name": "send_email", "mode": "subset", "arguments": {"to": "team@example.com"}}
+  ]},
+  {"id": "no-tool-needed", "expected": []},
+  {"id": "lookup-allow-extra", "allow_extra": true, "expected": [{"name": "lookup_order", "arguments": {"order_id": "A-1042"}}]},
+  {"id": "calc-two-calls", "expected": [
+    {"name": "add", "arguments": {"a": 2, "b": 3}},
+    {"name": "multiply", "arguments": {"a": 5, "b": 4}}
+  ]}
+]
